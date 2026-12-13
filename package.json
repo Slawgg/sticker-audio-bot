@@ -1,0 +1,32 @@
+{
+  "name": "sticker-audio-bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "check": "node --check src/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Slawgg/sticker-audio-bot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Slawgg/sticker-audio-bot/issues"
+  },
+  "homepage": "https://github.com/Slawgg/sticker-audio-bot#readme",
+  "private": "true",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "pino": "^10.4.0"
+  }
+}

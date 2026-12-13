@@ -1,0 +1,19 @@
+# Impede que as dependências instaladas sejam enviadas ao GitHub.
+node_modules/
+
+# Impede o envio das configurações locais e possíveis segredos.
+.env
+
+# Impede o envio dos dados de autenticação do WhatsApp.
+auth/
+
+# Impede o envio de arquivos temporários.
+temp/
+
+# Impede o envio de arquivos de registro.
+*.log
+logs/
+
+# Impede o envio de arquivos do sistema operacional.
+.DS_Store
+Thumbs.db
