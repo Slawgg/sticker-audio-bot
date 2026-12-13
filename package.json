@@ -26,7 +26,10 @@
   "private": "true",
   "type": "module",
   "dependencies": {
+    "@hapi/boom": "^9.1.4",
+    "@whiskeysockets/baileys": "^7.2.1",
     "dotenv": "^18.0.10",
-    "pino": "^10.4.0"
+    "pino": "^10.4.0",
+    "qrcode-terminal": "^0.12.0"
   }
 }
