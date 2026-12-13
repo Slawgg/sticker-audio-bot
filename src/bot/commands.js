@@ -1,28 +1,27 @@
 
-// Importa as configurações gerais do projeto.
 import { config } from "../config/env.js";
+
+// Define os limites de mídia do bot.
+const MAX_VIDEO_MB = 2;
+const MAX_VIDEO_SECONDS = 20;
 
 // Define os comandos disponíveis no bot.
 export const commands = {
-    // Exibe o menu principal.
     menu: {
         name: "!menu",
         description: "Exibe os comandos disponíveis.",
     },
 
-    // Explica como utilizar o bot.
     ajuda: {
         name: "!ajuda",
         description: "Mostra instruções de utilização.",
     },
 
-    // Inicia o processo de criação da figurinha.
     fig: {
         name: config.botCommand,
-        description: "Inicia a criação de uma figurinha com áudio.",
+        description: "Cria uma figurinha com áudio.",
     },
 
-    // Cancela o processo atual.
     cancelar: {
         name: "!cancelar",
         description: "Cancela o processo atual.",
@@ -40,5 +39,12 @@ export function getMenu() {
         `${commands.ajuda.name} — ${commands.ajuda.description}`,
         `${commands.fig.name} — ${commands.fig.description}`,
         `${commands.cancelar.name} — ${commands.cancelar.description}`,
+        "",
+        "*REGRAS DE ENVIO:*",
+        `- Vídeos de até ${MAX_VIDEO_SECONDS} segundos.`,
+        `- Tamanho máximo de ${MAX_VIDEO_MB} MB.`,
+        "- O vídeo precisa ter áudio.",
+        "",
+        "Ignorar as regras custa aura. 🥀",
     ].join("\n");
 }

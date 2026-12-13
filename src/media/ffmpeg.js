@@ -9,8 +9,8 @@ import { analyzeVideo } from "./probe.js";
 
 const execFileAsync = promisify(execFile);
 
-// Define o tamanho máximo desejado para o WebP.
-const MAX_WEBP_SIZE = 1024 * 1024;
+// Define o tamanho máximo permitido para o WebP: 2 MB.
+const MAX_WEBP_SIZE = 2 * 1024 * 1024;
 
 // Prioriza a fluidez, reduzindo a qualidade antes do FPS.
 function getEncodingOptions(duration) {
@@ -138,6 +138,7 @@ async function createOptimizedWebp(filePath, webpPath, duration) {
             logger.info(
                 {
                     size: stats.size,
+                    limit: MAX_WEBP_SIZE,
                     fps: option.fps,
                     quality: option.quality,
                 },
@@ -162,7 +163,7 @@ async function createOptimizedWebp(filePath, webpPath, duration) {
     }
 
     throw new Error(
-        "Não foi possível gerar um WebP com tamanho inferior a 1 MB. Tente um vídeo mais curto ou com menos movimento."
+        "Não foi possível gerar um WebP com tamanho inferior a 5 MB. Tente um vídeo mais curto ou com menos movimento."
     );
 }
 
