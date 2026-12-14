@@ -10,7 +10,7 @@ import { sendSoundSticker } from "../media/sound-sticker.js";
 
 // Define os limites reais de envio.
 const MAX_VIDEO_SECONDS = 20;
-const MAX_VIDEO_BYTES = 2_000_000;
+const MAX_VIDEO_BYTES = 3_000_000;
 
 // Armazena o histórico de frases de cada usuário.
 const lastMessages = new Map();
@@ -18,33 +18,33 @@ const lastMessages = new Map();
 // Repertório de mensagens do Arthur Aura.
 const responses = {
     videoReceived: [
-        "🗿 VÍDEO RECEBIDO!\n\nAgora responda diretamente a ele com !fig.\n\n⚠️ LIMITE: 20 SEGUNDOS E 2 MB. Não estrague tudo agora.",
-        "🥶 Finalmente alguém enviou um vídeo.\n\nResponda a ele com !fig e aguarde.\n\nLembre-se: até 20 segundos e 2 MB.",
-        "📥 MATERIAL RECEBIDO!\n\nAgora faça o básico: responda ao vídeo com !fig.\n\nAté 20 segundos e 2 MB. Não precisa de tutorial em vídeo para isso. 💀",
-        "🔥 O VÍDEO CHEGOU!\n\nResponda diretamente a ele com !fig.\n\nMáximo de 20 segundos e 2 MB. É literalmente só isso, campeão.",
-        "🗿 Certo, temos um vídeo.\n\nAgora responda a ele com !fig.\n\nNão ultrapasse 20 segundos nem 2 MB.",
-        "💀 Até que enfim uma pessoa que sabe enviar um vídeo.\n\nAgora responda com !fig e aguarde.\n\nSó não ultrapasse 20 segundos e 2 MB.",
-        "⚡ VÍDEO NA ÁREA!\n\nResponda a essa mensagem com !fig.\n\nAté 20 segundos e 2 MB. Sua figurinha está a um comando de distância."
+        "🗿 VÍDEO RECEBIDO!\n\nAgora responda diretamente a ele com !fig.\n\n⚠️ LIMITE: 20 SEGUNDOS E 3 MB. Não estrague tudo agora.",
+        "🥶 Finalmente alguém enviou um vídeo.\n\nResponda a ele com !fig e aguarde.\n\nLembre-se: até 20 segundos e 3 MB.",
+        "📥 MATERIAL RECEBIDO!\n\nAgora faça o básico: responda ao vídeo com !fig.\n\nAté 20 segundos e 3 MB. Não precisa de tutorial em vídeo para isso. 💀",
+        "🔥 O VÍDEO CHEGOU!\n\nResponda diretamente a ele com !fig.\n\nMáximo de 20 segundos e 3 MB. É literalmente só isso, campeão.",
+        "🗿 Certo, temos um vídeo.\n\nAgora responda a ele com !fig.\n\nNão ultrapasse 20 segundos nem 3 MB.",
+        "💀 Até que enfim uma pessoa que sabe enviar um vídeo.\n\nAgora responda com !fig e aguarde.\n\nSó não ultrapasse 20 segundos e 3 MB.",
+        "⚡ VÍDEO NA ÁREA!\n\nResponda a essa mensagem com !fig.\n\nAté 20 segundos e 3 MB. Sua figurinha está a um comando de distância."
     ],
 
     longVideo: [
-        "💀 EU FALEI ATÉ 20 SEGUNDOS!\n\nEsse vídeo passou do limite. O máximo é 20 segundos e 2 MB.\n\n🥀 -9999 AURA.",
-        "IRMÃO, SABE LER NÃO? 💀\n\nO limite é 20 segundos e 2 MB, não um documentário da Netflix.\n\n🥶 Volta com um vídeo menor.",
-        "🚨 VÍDEO GRANDE DETECTADO!\n\n20 SEGUNDOS E 2 MB, CAMPEÃO. Não é difícil.\n\n🥀 Sua aura foi de arrasta.",
-        "KKKKKKKK QUER MANDAR UM FILME?\n\nAqui é até 20 segundos e 2 MB. Corta esse vídeo antes de tentar de novo.\n\n💀 -9999 AURA.",
-        "📉 SUA INTERPRETAÇÃO DE TEXTO ESTÁ EM QUEDA.\n\nO limite é 20 segundos e 2 MB. Leia novamente, agora com atenção.\n\n🥀 AURA DECEPCIONANTE.",
-        "🗿 VINTE SEGUNDOS E 2 MB!\n\nEsse vídeo está maior que sua capacidade de seguir instruções.\n\n💀 -9999 AURA.",
-        "🚫 RECUSADO!\n\nO vídeo ultrapassa os limites de 20 segundos ou 2 MB.\n\nCorta esse negócio. Não sou o editor da sua vida.\n\n🥀 AURA PERDIDA."
+        "💀 EU FALEI ATÉ 20 SEGUNDOS!\n\nEsse vídeo passou do limite. O máximo é 20 segundos e 3 MB.\n\n🥀 -9999 AURA.",
+        "IRMÃO, SABE LER NÃO? 💀\n\nO limite é 20 segundos e 3 MB, não um documentário da Netflix.\n\n🥶 Volta com um vídeo menor.",
+        "🚨 VÍDEO GRANDE DETECTADO!\n\n20 SEGUNDOS E 3 MB, CAMPEÃO. Não é difícil.\n\n🥀 Sua aura foi de arrasta.",
+        "KKKKKKKK QUER MANDAR UM FILME?\n\nAqui é até 20 segundos e 3 MB. Corta esse vídeo antes de tentar de novo.\n\n💀 -9999 AURA.",
+        "📉 SUA INTERPRETAÇÃO DE TEXTO ESTÁ EM QUEDA.\n\nO limite é 20 segundos e 3 MB. Leia novamente, agora com atenção.\n\n🥀 AURA DECEPCIONANTE.",
+        "🗿 VINTE SEGUNDOS E 3 MB!\n\nEsse vídeo está maior que sua capacidade de seguir instruções.\n\n💀 -9999 AURA.",
+        "🚫 RECUSADO!\n\nO vídeo ultrapassa os limites de 20 segundos ou 3 MB.\n\nCorta esse negócio. Não sou o editor da sua vida.\n\n🥀 AURA PERDIDA."
     ],
 
     largeVideo: [
-        "💀 CALMA, CAMPEÃO! ESSE ARQUIVO TÁ GORDO.\n\nO limite do vídeo original é 2 MB.\n\nReduza o tamanho e tente novamente. 🥀",
-        "🚨 2 MB, NÃO 200 MB!\n\nSeu vídeo ultrapassou o tamanho permitido.\n\nComprime essa bomba antes de voltar. 💀",
-        "📉 O ARQUIVO PASSOU DO LIMITE!\n\nSão no máximo 2 MB e 20 segundos.\n\nSua aura não paga armazenamento ilimitado.",
-        "🗿 ESSE VÍDEO VEIO COM UMA MALA DE VIAGEM?\n\nO limite é 2 MB.\n\nReduza o tamanho e tente outra vez.",
-        "💀 REPROVADO NA BALANÇA!\n\nO vídeo precisa ter no máximo 2 MB e 20 segundos.\n\n-9999 AURA.",
-        "🥀 O ARQUIVO TÁ MAIS PESADO QUE A RESPONSABILIDADE DE SEGUIR INSTRUÇÕES.\n\nMáximo de 2 MB. Comprime o vídeo.",
-        "🚫 NÃO PASSOU NA FISCALIZAÇÃO!\n\nO vídeo ultrapassou 2 MB.\n\nDiminua o arquivo e tente novamente, guerreiro."
+        "💀 CALMA, CAMPEÃO! ESSE ARQUIVO TÁ GORDO.\n\nO limite do vídeo original é 3 MB.\n\nReduza o tamanho e tente novamente. 🥀",
+        "🚨 3 MB, NÃO 300 MB!\n\nSeu vídeo ultrapassou o tamanho permitido.\n\nComprime essa bomba antes de voltar. 💀",
+        "📉 O ARQUIVO PASSOU DO LIMITE!\n\nSão no máximo 3 MB e 20 segundos.\n\nSua aura não paga armazenamento ilimitado.",
+        "🗿 ESSE VÍDEO VEIO COM UMA MALA DE VIAGEM?\n\nO limite é 3 MB.\n\nReduza o tamanho e tente outra vez.",
+        "💀 REPROVADO NA BALANÇA!\n\nO vídeo precisa ter no máximo 3 MB e 20 segundos.\n\n-9999 AURA.",
+        "🥀 O ARQUIVO TÁ MAIS PESADO QUE A RESPONSABILIDADE DE SEGUIR INSTRUÇÕES.\n\nMáximo de 3 MB. Comprime o vídeo.",
+        "🚫 NÃO PASSOU NA FISCALIZAÇÃO!\n\nO vídeo ultrapassou 3 MB.\n\nDiminua o arquivo e tente novamente, guerreiro."
     ],
 
     noQuote: [
@@ -70,31 +70,31 @@ const responses = {
     photo: [
         "📸 IRMÃO, ISSO É UMA FOTO!\n\nTU QUER QUE EU FAÇA O QUÊ? VIRE UM ESTÚDIO DE FOTOGRAFIA?\n\n💀 -9999 AURA.",
         "KKKKKKKK MANDOU UMA FOTO E ESPEROU UMA FIGURINHA COM ÁUDIO?\n\nEU NÃO SOU O PHOTOSHOP, CAMPEÃO. 🗿",
-        "🚨 ISSO AQUI NÃO É VÍDEO!\n\nFoto não tem movimento nem áudio, gênio. Manda um vídeo de até 20 segundos e 2 MB.",
+        "🚨 ISSO AQUI NÃO É VÍDEO!\n\nFoto não tem movimento nem áudio, gênio. Manda um vídeo de até 20 segundos e 3 MB.",
         "🤡 TU TÁ TENTANDO TRANSFORMAR UMA FOTO EM FIGURINHA COM ÁUDIO?\n\nA criatividade tá alta, mas a interpretação tá baixa. 🥀",
         "📉 -10000 AURA!\n\nEU PEDI UM VÍDEO, NÃO UMA FOTO DO TEU ÁLBUM DE FAMÍLIA.",
-        "💀 A FOTO NÃO VAI COMEÇAR A SE MEXER SÓ PORQUE VOCÊ DIGITOU !fig.\n\nManda um vídeo de até 20 segundos e 2 MB, guerreiro.",
-        "🗿 CALMA, FOTÓGRAFO!\n\nAqui é figurinha com áudio. Envie um vídeo de até 20 segundos e 2 MB e responda com !fig."
+        "💀 A FOTO NÃO VAI COMEÇAR A SE MEXER SÓ PORQUE VOCÊ DIGITOU !fig.\n\nManda um vídeo de até 20 segundos e 3 MB, guerreiro.",
+        "🗿 CALMA, FOTÓGRAFO!\n\nAqui é figurinha com áudio. Envie um vídeo de até 20 segundos e 3 MB e responda com !fig."
     ],
 
     quotedLongVideo: [
-        "💀 EU VOU TER QUE DESENHAR?\n\nO LIMITE É 20 SEGUNDOS E 2 MB!\n\n🥀 -9999 AURA. Volta com um vídeo menor.",
-        "🚨 REPROVADO!\n\nEsse vídeo ultrapassa os limites de 20 segundos ou 2 MB.\n\nCorta essa bomba e tenta de novo.",
-        "KKKKKKKK O VÍDEO É MAIOR QUE SUA CAPACIDADE DE LEITURA.\n\nAté 20 segundos e 2 MB. 🥀",
-        "📉 Mais de 20 segundos ou 2 MB?\n\nVocê recebeu as instruções e escolheu ignorar.\n\nSua aura foi confiscada.",
-        "🗿 O VÍDEO NÃO PASSOU NA FISCALIZAÇÃO.\n\nMáximo de 20 segundos e 2 MB. Sem choro.",
-        "💀 Tentou passar um vídeo gigante e achou que eu não perceberia?\n\nCorta para até 20 segundos e 2 MB, campeão.",
+        "💀 EU VOU TER QUE DESENHAR?\n\nO LIMITE É 20 SEGUNDOS E 3 MB!\n\n🥀 -9999 AURA. Volta com um vídeo menor.",
+        "🚨 REPROVADO!\n\nEsse vídeo ultrapassa os limites de 20 segundos ou 3 MB.\n\nCorta essa bomba e tenta de novo.",
+        "KKKKKKKK O VÍDEO É MAIOR QUE SUA CAPACIDADE DE LEITURA.\n\nAté 20 segundos e 3 MB. 🥀",
+        "📉 Mais de 20 segundos ou 3 MB?\n\nVocê recebeu as instruções e escolheu ignorar.\n\nSua aura foi confiscada.",
+        "🗿 O VÍDEO NÃO PASSOU NA FISCALIZAÇÃO.\n\nMáximo de 20 segundos e 3 MB. Sem choro.",
+        "💀 Tentou passar um vídeo gigante e achou que eu não perceberia?\n\nCorta para até 20 segundos e 3 MB, campeão.",
         "🥀 -9999 AURA.\n\nEsse vídeo ultrapassou um dos limites. O problema não é meu, é sua falta de leitura."
     ],
 
     downloadLongVideo: [
         "💀 PEGUEI VOCÊ NO PULO!\n\nEsse vídeo ultrapassou o limite de 20 segundos. Corta essa bomba.\n\n🥀 -9999 AURA.",
-        "🚨 O VÍDEO PASSOU DO LIMITE!\n\nAté 20 segundos e 2 MB, campeão. Não adianta tentar enganar o sistema.",
+        "🚨 O VÍDEO PASSOU DO LIMITE!\n\nAté 20 segundos e 3 MB, campeão. Não adianta tentar enganar o sistema.",
         "KKKKKKKK O SISTEMA TE PEGOU.\n\nEsse vídeo tem mais de 20 segundos. Volta com outro.",
         "🗿 A FISCALIZAÇÃO NÃO FALHA.\n\nO vídeo ultrapassou o limite de 20 segundos.\n\n🥀 AURA CONFISCADA.",
         "💀 Achou que ia passar despercebido?\n\nO arquivo ultrapassou o limite de duração. Envie um vídeo menor.",
         "📉 O VÍDEO FOI REPROVADO NA INSPEÇÃO.\n\n20 segundos é o limite. Não transforme isso numa série.",
-        "🚫 PROCESSAMENTO RECUSADO!\n\nO vídeo ultrapassou a duração permitida.\n\nVolte com até 20 segundos e 2 MB e talvez recupere sua aura."
+        "🚫 PROCESSAMENTO RECUSADO!\n\nO vídeo ultrapassou a duração permitida.\n\nVolte com até 20 segundos e 3 MB e talvez recupere sua aura."
     ],
 
     noAudio: [
@@ -231,31 +231,6 @@ export async function handleMessage(message, socket) {
     // Registra o recebimento sem expor o conteúdo.
     logger.info({ remoteJid }, "Mensagem recebida em grupo.");
 
-    // Verifica se o usuário enviou um vídeo diretamente.
-    if (messageContent.videoMessage) {
-        const video = messageContent.videoMessage;
-        const duration = Number(video.seconds) || 0;
-
-        if (isVideoTooLarge(video)) {
-            await socket.sendMessage(remoteJid, {
-                text: getRandomMessage(remoteJid, "largeVideo"),
-            });
-            return;
-        }
-
-        if (duration > MAX_VIDEO_SECONDS) {
-            await socket.sendMessage(remoteJid, {
-                text: getRandomMessage(remoteJid, "longVideo"),
-            });
-            return;
-        }
-
-        await socket.sendMessage(remoteJid, {
-            text: getRandomMessage(remoteJid, "videoReceived"),
-        });
-        return;
-    }
-
     // Ignora mensagens que não sejam comandos.
     if (!command) return;
 
@@ -273,13 +248,13 @@ export async function handleMessage(message, socket) {
             text:
                 "🗿 MANUAL PARA NÃO PASSAR VERGONHA:\n\n" +
                 "1. Envie um vídeo de até 20 segundos.\n" +
-                "2. O arquivo deve ter no máximo 2 MB.\n" +
+                "2. O arquivo deve ter no máximo 3 MB.\n" +
                 "3. Responda diretamente ao vídeo.\n" +
                 "4. Digite !fig.\n" +
                 "5. Aguarde a figurinha aparecer.\n\n" +
                 "⚠️ REGRAS:\n" +
                 "- Máximo de 20 segundos.\n" +
-                "- Tamanho máximo de 2 MB (2.000.000 bytes).\n" +
+                "- Tamanho máximo de 3 MB (3.000.000 bytes).\n" +
                 "- O vídeo precisa ter áudio.\n\n" +
                 "É ISSO. Não tem como desenhar mais simples. 💀"
         });

@@ -9,29 +9,33 @@ import { analyzeVideo } from "./probe.js";
 
 const execFileAsync = promisify(execFile);
 
-// Define o tamanho máximo permitido para o WebP: 2 MB.
-const MAX_WEBP_SIZE = 2 * 1024 * 1024;
+// Define o tamanho máximo permitido para o WebP: 950 KB.
+const MAX_WEBP_SIZE = 950 * 1024;
 
-// Prioriza a fluidez, reduzindo a qualidade antes do FPS.
+// Prioriza a fluidez e reduz gradualmente a qualidade e o FPS.
 function getEncodingOptions(duration) {
     if (duration <= 10) {
         return [
             { fps: 15, quality: 60 },
             { fps: 15, quality: 45 },
             { fps: 15, quality: 30 },
-            { fps: 12, quality: 30 },
-            { fps: 10, quality: 25 },
+            { fps: 15, quality: 20 },
+            { fps: 12, quality: 20 },
+            { fps: 10, quality: 18 },
+            { fps: 8, quality: 15 },
+            { fps: 6, quality: 12 },
         ];
     }
 
     return [
-        { fps: 15, quality: 40 },
         { fps: 15, quality: 30 },
         { fps: 15, quality: 20 },
-        { fps: 12, quality: 30 },
         { fps: 12, quality: 20 },
-        { fps: 10, quality: 20 },
+        { fps: 10, quality: 18 },
         { fps: 8, quality: 15 },
+        { fps: 8, quality: 12 },
+        { fps: 6, quality: 10 },
+        { fps: 5, quality: 8 },
     ];
 }
 
@@ -116,7 +120,7 @@ async function createOptimizedWebp(filePath, webpPath, duration) {
             "-c:v", "libwebp_anim",
             "-lossless", "0",
             "-q:v", String(option.quality),
-            "-compression_level", "3",
+            "-compression_level", "5",
             "-loop", "0",
             "-an",
             webpPath,
@@ -163,7 +167,7 @@ async function createOptimizedWebp(filePath, webpPath, duration) {
     }
 
     throw new Error(
-        "Não foi possível gerar um WebP com tamanho inferior a 5 MB. Tente um vídeo mais curto ou com menos movimento."
+        "Não foi possível gerar um WebP com tamanho inferior a 950 KB. Tente um vídeo mais curto ou com menos movimento."
     );
 }
 
